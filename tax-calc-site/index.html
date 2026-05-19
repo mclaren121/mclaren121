@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор налога для самозанятых 2026 — рассчитать НПД онлайн</title>
+  <meta name="description" content="Бесплатный калькулятор налога на профессиональный доход (НПД) для самозанятых. Рассчитайте налог 4% и 6% за месяц с учётом вычета в 10 000 ₽.">
+  <meta name="keywords" content="калькулятор налога самозанятых, рассчитать налог самозанятого, НПД калькулятор, налог на профессиональный доход, самозанятость 2026">
+  <meta property="og:title" content="Калькулятор налога для самозанятых 2026">
+  <meta property="og:description" content="Рассчитайте налог на профессиональный доход онлайн">
+  <meta property="og:type" content="website">
+  <meta name="yandex-verification" content="">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/calc-samozanyaty.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>🧾 Калькулятор налога для самозанятых</h1>
+    <p>Рассчитайте налог на профессиональный доход (НПД) за месяц — 4% на доход от физлиц и 6% на доход от юрлиц</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="index.html" class="active">Калькулятор НПД</a>
+    <a href="calc/ndfl.html">Калькулятор НДФЛ</a>
+    <a href="articles/index.html">Статьи</a>
+  </div>
+</nav>
+
+<main class="container">
+  <div class="breadcrumbs">Главная — Калькулятор налога для самозанятых</div>
+
+  <div class="calc-card">
+    <h2>Расчёт налога на профессиональный доход</h2>
+
+    <div class="input-row">
+      <div class="form-group">
+        <label for="incomePhys">Доход от физлиц (₽)</label>
+        <input type="number" id="incomePhys" value="0" min="0" step="1000">
+        <div class="hint">Ставка 4% — от физических лиц</div>
+      </div>
+      <div class="form-group">
+        <label for="incomeLegal">Доход от юрлиц и ИП (₽)</label>
+        <input type="number" id="incomeLegal" value="0" min="0" step="1000">
+        <div class="hint">Ставка 6% — от организаций и ИП</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="period">Расчётный период</label>
+      <select id="period">
+        <option value="month">За месяц</option>
+        <option value="year">За год</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="calculate()">Рассчитать налог</button>
+
+    <div class="result-box">
+      <div class="row"><span class="label">Доход от физлиц (4%)</span><span class="value" id="resPhys">0 ₽</span></div>
+      <div class="row"><span class="label">Доход от юрлиц (6%)</span><span class="value" id="resLegal">0 ₽</span></div>
+      <div class="row"><span class="label">Налог до вычета</span><span class="value" id="resTaxBefore">0 ₽</span></div>
+      <div class="row"><span class="label">Налоговый вычет (10 000 ₽)</span><span class="value" id="resDeduction">0 ₽</span></div>
+      <div class="row total"><span class="label">Налог к уплате</span><span class="value" id="resTax">0 ₽</span></div>
+    </div>
+
+    <div style="margin-top:24px;font-size:.88em;color:#666;border-top:1px solid #e8e8e8;padding-top:20px">
+      <strong>Как это работает:</strong> Самозанятые платят 4% с доходов от физических лиц и 6% с доходов от юридических лиц и ИП. Каждый год государство даёт налоговый вычет 10 000 ₽, который уменьшает ставку: до 3% и 5% соответственно, пока вычет не израсходован.
+    </div>
+  </div>
+
+  <div class="ad-block">
+    <!-- Yandex.RTB -->
+    <div id="yandex_rtb_R-A-xxx-1"></div>
+    <script>window.yaContextCb=window.yaContextCb||[]</script>
+  </div>
+
+  <div class="calc-card">
+    <h2>Коротко о самозанятости</h2>
+    <p style="margin-bottom:10px">Самозанятость (налог на профессиональный доход) — самый простой режим для фрилансеров, репетиторов, водителей, мастеров и всех, кто работает на себя.</p>
+    <ul style="padding-left:20px;color:#444">
+      <li>Ставка 4% на доход от физлиц, 6% — от юрлиц</li>
+      <li>Не нужно платить страховые взносы</li>
+      <li>Максимальный доход — 2,4 млн ₽ в год</li>
+      <li>Регистрация за 5 минут через приложение «Мой налог»</li>
+      <li>Налоговый вычет 10 000 ₽ при регистрации</li>
+    </ul>
+  </div>
+
+  <div class="articles-grid">
+    <div class="article-card">
+      <h3><a href="articles/samozanyatost-2026.html">Самозанятость в 2026 году: всё, что нужно знать</a></h3>
+      <p>Изменения в законодательстве, лимиты, ставки и частые вопросы</p>
+      <div class="meta">Читать 5 мин</div>
+    </div>
+    <div class="article-card">
+      <h3><a href="articles/kak-platit-nalogi-samozanyatomu.html">Как платить налоги самозанятому: пошаговая инструкция</a></h3>
+      <p>Как формируется чек, когда платить налог и как получить вычет</p>
+      <div class="meta">Читать 4 мин</div>
+    </div>
+    <div class="article-card">
+      <h3><a href="articles/lgoty-dlya-samozanyatykh.html">Льготы для самозанятых в 2026 году</a></h3>
+      <p>Налоговые льготы, бонусы от банков и региональные меры поддержки</p>
+      <div class="meta">Читать 3 мин</div>
+    </div>
+  </div>
+
+  <div class="ad-block">
+    <!-- Yandex.RTB -->
+    <div id="yandex_rtb_R-A-xxx-2"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Калькулятор налога для самозанятых © 2026 · Информация носит ознакомительный характер</p>
+  </div>
+</footer>
+
+<!-- Yandex.Metrika counter -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for (var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+ym(YOUR_METRIKA_ID, "init", {clickmap:true,trackLinks:true,accurateTrackBounce:true});
+</script>
+</body>
+</html>

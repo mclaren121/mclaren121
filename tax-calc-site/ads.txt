@@ -1,0 +1,2 @@
+google.com, pub-xxxxxxxxxxxxxxxx, DIRECT, xxxxxxxxxxxx
+yandex.com, xxxxxx, DIRECT, xxxxxx

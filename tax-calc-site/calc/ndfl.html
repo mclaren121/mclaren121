@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор НДФЛ 2026 — рассчитать подоходный налог онлайн</title>
+  <meta name="description" content="Рассчитайте НДФЛ (подоходный налог) 13% или 30% с учётом налоговых вычетов на детей. Бесплатный онлайн-калькулятор.">
+  <meta name="keywords" content="калькулятор НДФЛ, рассчитать подоходный налог, НДФЛ 13 процентов, налоговый вычет на детей">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="../js/calc-ndfl.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>🧮 Калькулятор НДФЛ</h1>
+    <p>Рассчитайте подоходный налог 13% для резидентов и 30% для нерезидентов с учётом вычетов на детей</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html">Калькулятор НПД</a>
+    <a href="ndfl.html" class="active">Калькулятор НДФЛ</a>
+    <a href="../articles/index.html">Статьи</a>
+  </div>
+</nav>
+
+<main class="container">
+  <div class="breadcrumbs"><a href="../index.html">Главная</a> — Калькулятор НДФЛ</div>
+
+  <div class="calc-card">
+    <h2>Расчёт налога на доходы физических лиц</h2>
+
+    <div class="input-row">
+      <div class="form-group">
+        <label for="incomeAmount">Сумма дохода (₽)</label>
+        <input type="number" id="incomeAmount" value="50000" min="0" step="1000">
+      </div>
+      <div class="form-group">
+        <label for="incomeType">Статус налогоплательщика</label>
+        <select id="incomeType">
+          <option value="resident">Резидент (13%)</option>
+          <option value="nonresident">Нерезидент (30%)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="childrenCount">Количество детей (вычет 1 400 ₽ на каждого)</label>
+      <input type="number" id="childrenCount" value="0" min="0" max="10">
+      <div class="hint">Стандартный налоговый вычет на ребёнка предоставляется до месяца, в котором доход превысит 350 000 ₽</div>
+    </div>
+
+    <button class="btn" onclick="calculateNdf()">Рассчитать НДФЛ</button>
+
+    <div class="result-box">
+      <div class="row"><span class="label">Ставка налога</span><span class="value" id="ndflRate">13%</span></div>
+      <div class="row"><span class="label">Налогооблагаемая база</span><span class="value" id="ndflTaxable">0 ₽</span></div>
+      <div class="row total"><span class="label">НДФЛ к уплате</span><span class="value" id="ndflTax">0 ₽</span></div>
+      <div class="row total"><span class="label">Сумма на руки</span><span class="value" id="ndflAfter">0 ₽</span></div>
+    </div>
+  </div>
+
+  <div class="ad-block">
+    <div id="yandex_rtb_R-A-xxx-3"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Калькулятор НДФЛ © 2026 · Информация носит ознакомительный характер</p>
+  </div>
+</footer>
+</body>
+</html>
